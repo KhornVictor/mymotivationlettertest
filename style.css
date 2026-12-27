@@ -1,0 +1,204 @@
+:root {
+  --page-bg: #e9eef2;
+  --paper-bg: #ffffff;
+  --text-main: #222222;
+  --text-heading: #111111;
+  --accent-red: #d42c10;
+  --accent-soft: #e6eff3;
+  --font-sans: "Open Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--page-bg);
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 32px 16px;
+}
+
+/* Exact A4 sheet (210mm x 297mm, matching 1191 x 1684 aspect ratio) */
+.page {
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  flex-shrink: 0;
+  background: var(--paper-bg);
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(17, 34, 51, 0.14);
+}
+
+/* Vector background layer */
+.page-decor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bottom-shapes {
+  isolation: isolate;
+}
+
+/* Content layer positioned strictly above decorative graphics */
+.letter {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+/* Top-right sender identity & contact block */
+.sender-header {
+  position: absolute;
+  top: 0;
+  left: 62.6%;
+  right: 6%;
+}
+
+.sender-name {
+  margin-top: 10mm;
+  font-size: 20.5pt;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text-heading);
+  letter-spacing: -0.01em;
+}
+
+.sender-contact {
+  margin-top: 8.6mm;
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9mm;
+  font-size: 10.6pt;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--text-heading);
+}
+
+.sender-contact a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sender-contact a:hover {
+  text-decoration: underline;
+}
+
+/* Recipient block & thin red horizontal divider */
+.recipient-section {
+  position: absolute;
+  top: 45.8mm;
+  left: 9.2%;
+  width: 77.9%;
+}
+
+.recipient-name {
+  font-size: 12.2pt;
+  font-weight: 700;
+  line-height: 1.36;
+  color: #000000;
+  letter-spacing: -0.005em;
+}
+
+.divider {
+  margin-top: 4.5mm;
+  border: 0;
+  border-top: 1px solid var(--accent-red);
+  width: 100%;
+}
+
+/* Main letter body */
+.letter-body {
+  position: absolute;
+  top: 72mm;
+  left: 18.2%;
+  width: 69.2%;
+  font-size: 9.2pt;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.letter-body p {
+  margin-bottom: 4.9mm;
+}
+
+.letter-body .salutation {
+  margin-bottom: 5.2mm;
+}
+
+.letter-body .closing-thanks {
+  margin-bottom: 4.8mm;
+}
+
+.letter-body .closing-salutation {
+  margin-bottom: 6.4mm;
+}
+
+.letter-body .signature {
+  margin-bottom: 0;
+  font-size: 9.8pt;
+  font-weight: 700;
+  color: #000000;
+}
+
+/* Keep sheet scrollable cleanly on narrow mobile screens */
+@media (max-width: 840px) {
+  body {
+    justify-content: flex-start;
+    padding: 12px;
+    overflow-x: auto;
+  }
+}
+
+/* Edge-to-edge A4 PDF / Print fidelity */
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html,
+  body {
+    background: #ffffff;
+    padding: 0;
+    margin: 0;
+    display: block;
+    width: 210mm;
+    height: 297mm;
+  }
+
+  .page {
+    box-shadow: none;
+    width: 210mm;
+    height: 297mm;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+}
